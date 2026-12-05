@@ -128,7 +128,7 @@ html[data-theme="dark"] .section-intro,html[data-theme="dark"] .project p,html[d
   .node-main{width:160px;height:120px;padding:17px 15px;top:50%}
   .node-main strong{font-size:20px;line-height:1.15;letter-spacing:-1.2px;margin-top:13px}
   .node-spark{right:14px;bottom:12px;font-size:18px}
-  .card-retention{right:11px;bottom:11px;width:170px;transform:scale(.76);transform-origin:bottom right}
+  .card-retention{right:11px;bottom:0;width:170px;transform:scale(.74);transform-origin:bottom right}
   .art-caption{bottom:9px;left:12px;font-size:7px}
   .orbit-a{width:280px;height:205px;left:20px;top:70px}
   .orbit-b{width:320px;height:250px;left:5px;top:50px}
