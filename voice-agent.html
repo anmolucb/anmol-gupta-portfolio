@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <script>document.documentElement.dataset.theme = (new Date().getHours() >= 18 || new Date().getHours() < 6) ? 'dark' : 'light';</script>
+  <meta name="description" content="A phone-first voice assistant prototype that lets people ask an LLM questions through an ordinary phone call.">
+  <title>Phone-first LLM voice agent — Anmol Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><span class="wordmark"><img class="profile-logo" src="profile.jpg" alt="Anmol Gupta"></span><nav aria-label="Main navigation"><a href="index.html#work">Selected work</a><a href="index.html#experience">Experience</a><a href="index.html#approach">How I work</a><a href="index.html#about">About</a></nav><div class="header-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Automatic theme follows local time; click to override">☾</button><button class="theme-auto" type="button" hidden>Auto</button><a class="nav-cta" href="mailto:anmol_gupta@berkeley.edu">Let’s talk <span>↗</span></a></div></header>
+  <main id="main">
+    <section class="case-hero voice-case-hero">
+      <div class="wrap"><a class="back-link" href="index.html#work">← Back to selected work</a>
+        <p class="eyebrow"><span class="status-dot"></span> INDEPENDENT PROTOTYPE <span class="eyebrow-sep">/</span> VOICE AI</p>
+        <h1>A voice line<br>to an <span class="serif-italic">LLM.</span></h1>
+        <p class="case-lede">A phone call becomes the interface: ask in your own words, hear a concise AI answer, then ask a follow-up. No app or smartphone screen required.</p>
+        <div class="case-tags"><span>FASTAPI</span><span>VOBIZ / PLIVO</span><span>GEMINI 2.5 FLASH</span><span>GEMINI TTS</span><span>SQLITE</span></div>
+      </div>
+      <div class="case-hero-art"><div class="case-orbit"></div><div class="case-phone"><span>INCOMING CALL</span><b>Namaste.</b><small>Ask after the beep…</small><div class="case-phone-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="case-art-label">SPEECH IN → ANSWER OUT</div></div>
+    </section>
+    <section class="case-stats"><div class="wrap case-stats-grid"><div><strong>0</strong><span>apps to install</span></div><div><strong>2-way</strong><span>spoken conversation</span></div><div><strong>2</strong><span>languages exercised<br>in local audio tests</span></div><div><strong>5</strong><span>turns per call<br>by default</span></div></div></section>
+    <section class="case-section wrap why-grid"><div><p class="eyebrow">01 / WHY</p><h2>AI access should<br>start with a <span class="serif-italic">call.</span></h2></div><div class="case-body"><p>Most AI experiences begin with four prerequisites: a smartphone, mobile data, an app and the confidence to read and type. A phone line is already familiar to many people using basic handsets; speaking can remove the screen, app and typing steps. The call still uses airtime.</p><p>The broader idea, developed as <strong>JanVaani</strong>, was to explore a voice layer for public-service information: ask a question over an ordinary phone and hear a spoken answer. This prototype tests the call and conversation loop; it is not a deployed government service.</p><ul class="story-bullets"><li><strong>Reach:</strong> start from an ordinary phone line.</li><li><strong>Natural input:</strong> ask an open-ended question aloud.</li><li><strong>Continuity:</strong> follow up with recent conversation context.</li></ul><p>The first SMS direction exposed a product and delivery constraint: open-ended AI replies do not fit neatly into fixed, pre-registered message templates. Voice IVR offered a more natural way to test open-ended conversations.</p><div class="callout"><span>PRODUCT QUESTION</span><strong>Could a familiar phone call make AI-powered information easier to reach?</strong></div></div></section>
+    <section class="case-section case-what"><div class="wrap"><div class="section-kicker"><p class="eyebrow">02 / WHAT</p><h2>A small loop that<br>feels like a <span class="serif-italic">conversation.</span></h2><p class="case-body-wide">The prototype handles an incoming call, records a question, generates a spoken answer and listens for a follow-up. It is designed for short, multi-turn help in the caller’s language, rather than a long-form voice assistant.</p></div>
+      <div class="flow-steps"><article><span>01</span><h3>Dial</h3><p>The phone provider answers and plays a brief greeting.</p></article><i>→</i><article><span>02</span><h3>Ask</h3><p>The caller speaks after the beep. The provider records the audio.</p></article><i>→</i><article><span>03</span><h3>Understand</h3><p>Gemini reads the audio, returns a transcript and drafts a short reply.</p></article><i>→</i><article><span>04</span><h3>Listen</h3><p>The reply is spoken aloud. The caller can ask a follow-up.</p></article></div>
+    </div></section>
+    <section class="case-section wrap"><div class="section-kicker"><p class="eyebrow">03 / HOW IT WORKS</p><h2>The technical flow,<br><span class="serif-italic">without the jargon.</span></h2><p class="case-body-wide">The telephony provider runs the call; a small FastAPI service connects the call events to AI services and returns simple instructions about what to play or record next.</p></div>
+      <div class="architecture-map" role="img" aria-label="Architecture: caller to telephony provider to FastAPI webhook, Gemini audio understanding and response, SQLite conversation memory, Gemini text-to-speech, audio played back by provider">
+        <div class="arch-main-flow">
+          <div class="arch-person"><span>YOU</span><strong>Ask out loud</strong><small>Any phone</small></div><div class="arch-arrow">→</div>
+          <div class="arch-node arch-telephony"><span>PHONE NETWORK</span><strong>Vobiz / Plivo</strong><small>Answers call<br>records and plays audio</small></div><div class="arch-arrow">→</div>
+          <div class="arch-node arch-app"><span>CALL CONTROL</span><strong>FastAPI</strong><small>Receives webhooks<br>returns Voice XML</small></div><div class="arch-arrow">→</div>
+          <div class="arch-node arch-model"><span>UNDERSTAND + ANSWER</span><strong>Gemini Flash</strong><small>Audio → transcript<br>and concise reply</small></div>
+        </div>
+        <div class="arch-support-label">SUPPORTING THE NEXT TURN</div>
+        <div class="arch-support-row"><div class="arch-node arch-memory"><span>FOLLOW-UP CONTEXT</span><strong>SQLite</strong><small>Recent turns linked to caller</small></div><div class="arch-node arch-tts"><span>VOICE OUTPUT</span><strong>Gemini TTS</strong><small>Reply → audio clip</small></div></div>
+        <div class="arch-return">Generated audio is served to the provider, played to the caller, then the record-and-answer loop repeats.</div>
+      </div>
+      <div class="architecture-notes">
+        <article><span>01 · THE PHONE CONTROLS THE LOOP</span><p>FastAPI returns Voice XML telling the provider to play a greeting, record speech, fetch an answer clip or hang up. The provider calls the service again when a recording is ready.</p></article>
+        <article><span>02 · ONE MODEL HANDLES SPOKEN INPUT</span><p>Gemini accepts the recording directly, so a separate speech-to-text service is not needed in this version. It returns both the caller’s words and a short answer phrased for listening.</p></article>
+        <article><span>03 · MEMORY MAKES FOLLOW-UPS WORK</span><p>The transcript and answer are stored in SQLite against the caller’s number. The latest exchanges are sent back as context so a follow-up can refer to what was just discussed.</p></article>
+        <article><span>04 · TEXT BECOMES A PLAYABLE VOICE</span><p>Gemini TTS produces a WAV clip. FastAPI serves it at a URL the phone provider can fetch and play; if synthesis fails, provider speech is the fallback.</p></article>
+      </div>
+    </section>
+    <section class="case-section case-dark"><div class="wrap progress-grid"><div><p class="eyebrow">04 / PROTOTYPE STATUS</p><h2>Built to learn.<br><span class="serif-italic">Not a finished service.</span></h2></div><div class="case-body"><p>The prototype exercises the call-control and audio loop, with an endpoint for testing audio without placing a call.</p><ul class="story-bullets"><li>Exercised English and Hindi audio, follow-up memory and generated speech locally.</li><li>Used observed Vobiz webhook behavior to shape call-event handling.</li><li>Processes a full recording before replying; latency, noisy-line accuracy, per-call cost and traffic reliability remain to be measured.</li></ul><div class="open-items"><span>NEXT MEASUREMENTS</span><div><i>01</i> Time from end of question to first spoken word</div><div><i>02</i> Accuracy by language and line quality</div><div><i>03</i> Cost per answered question and call</div><div><i>04</i> Privacy, retention and deletion behavior</div></div></div></div></section>
+    <section class="case-section wrap learnings"><p class="eyebrow">05 / DESIGN LESSON</p><blockquote>For a voice product, <em>silence is part of the interface.</em> A correct answer that arrives too slowly can still feel broken.</blockquote><p class="case-body-wide">The next iteration should shorten the pause, make turn-taking clear and measure accuracy and cost on real call conditions.</p></section>
+    <section class="case-next"><div class="wrap"><span>ANOTHER EDGE AI EXPERIMENT</span><a href="conversational-resume.html">Explore the conversational résumé <b>↗</b></a></div></section>
+  </main>
+  <footer class="footer wrap"><span class="wordmark"><img class="profile-logo" src="profile.jpg" alt=""></span><span>BUILT AROUND EVIDENCE, CURIOSITY & GOOD QUESTIONS.</span><span>© 2026 ANMOL GUPTA</span></footer>
+</body>
+</html>
