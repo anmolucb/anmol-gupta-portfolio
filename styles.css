@@ -93,6 +93,39 @@ html[data-theme="dark"] .project-page-cta{color:var(--green)}
 .operating-loop-head .eyebrow{margin:0 0 15px}.operating-loop-head h2,.inference-map-head h2{font:600 clamp(34px,4vw,48px)/1.05 var(--display);letter-spacing:-.07em;margin:0}.operating-loop-head h2 .serif-italic,.inference-map-head h2 .serif-italic{font-family:var(--serif);font-weight:400;color:#789b38}.operating-loop-head>p:last-child,.inference-map-head>p:last-child{font-size:12px;line-height:1.7;color:var(--muted);max-width:350px;margin:17px 0 0}
 .loop-flow{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr) 17px minmax(0,1fr) 17px minmax(0,1fr);align-items:center;gap:7px}.loop-flow article{min-height:118px;padding:14px 11px;border:1px solid var(--line);background:rgba(255,255,255,.35);display:flex;flex-direction:column;justify-content:center;gap:8px}.loop-flow article>span{font:8px var(--mono);color:#718b42;letter-spacing:.035em}.loop-flow article strong{font:600 14px var(--display);letter-spacing:-.3px}.loop-flow article small{font-size:9px;line-height:1.4;color:var(--muted)}.loop-flow>i{text-align:center;font-style:normal;color:#8ba94c}
 .voice-diagram{flex-wrap:nowrap}.voice-step{flex:0 1 112px;min-width:0}.voice-note{left:10px;right:10px}
+
+/* Semantic colors keep reading text and surfaces legible in both time-based themes. */
+:root{--surface:#f5f4ef;--surface-raised:#fff;--surface-soft:#e9ebe2;--text-primary:#181a18;--text-secondary:#4e544c;--text-muted:#626960;--border-strong:#c8cdc1;--accent-text:#557526}
+html[data-theme="dark"]{--surface:#11140f;--surface-raised:#20251f;--surface-soft:#252b23;--text-primary:#eef0e9;--text-secondary:#d0d6ca;--text-muted:#b8c0b3;--border-strong:#51594c;--accent-text:#c5e986}
+body{background:var(--surface);color:var(--text-primary)}
+h1,h2,h3,h4,strong{color:inherit}
+.hero-deck,.section-intro,.project p,.timeline-body>p,.cap-grid p,.repo-list p,.about-story>p:not(.eyebrow),.about-cards>article>p,.contact-info>p{color:var(--text-secondary)}
+.topbar nav,.role-line span,.back-link,.case-lede,.case-body,.case-body-wide,.architecture-notes p,.case-next span{color:var(--text-secondary)}
+.topbar{border-color:var(--border-strong)}
+.project-meta,.skill-line span,.case-tags span{color:var(--text-secondary);border-color:var(--border-strong)}
+.operating-loop,.loop-flow article,.about-education>div{border-color:var(--border-strong)}
+.about-cards>article,.about-photo,.impact-grid article,.loop-flow article{background:var(--surface-soft);border-color:var(--border-strong)}
+.experience-detail-link,.text-link{color:var(--accent-text);border-color:var(--accent-text)}
+html[data-theme="dark"] .hero-art,html[data-theme="dark"] .visual-health,html[data-theme="dark"] .visual-growth,html[data-theme="dark"] .visual-lending{background:var(--surface-raised);border-color:var(--border-strong)}
+html[data-theme="dark"] .about-cards>article,html[data-theme="dark"] .about-photo,html[data-theme="dark"] .impact-grid article,html[data-theme="dark"] .loop-flow article{background:var(--surface-raised);border-color:var(--border-strong)}
+html[data-theme="dark"] .about-story .about-lede,html[data-theme="dark"] .about-story>p:not(.eyebrow),html[data-theme="dark"] .about-cards>article>p,html[data-theme="dark"] .about-education>div>small,html[data-theme="dark"] .section-intro,html[data-theme="dark"] .project p,html[data-theme="dark"] .timeline-body>p,html[data-theme="dark"] .cap-grid p,html[data-theme="dark"] .repo-list p{color:var(--text-secondary)}
+html[data-theme="dark"] .accent-word,html[data-theme="dark"] .hero h1 .accent-word,html[data-theme="dark"] .about-story h2 .serif-italic,html[data-theme="dark"] .operating-loop-head h2 .serif-italic,html[data-theme="dark"] .inference-map-head h2 .serif-italic{color:var(--accent-text)}
+html[data-theme="dark"] .case-tags span,html[data-theme="dark"] .project-meta,html[data-theme="dark"] .skill-line span,html[data-theme="dark"] .education-cards article>span,html[data-theme="dark"] .education-cards p{color:var(--text-secondary)}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .hero-deck,.section-intro,.project p,.timeline-body>p,.cap-grid p,.repo-list p,.about-story>p:not(.eyebrow),.about-cards>article>p,.contact-info>p,.case-lede,.case-body,.case-body-wide,.experience-project p,.experience-project .story-bullets li,.kuliza-outcome-copy p,.architecture-notes p,.flow-steps p{font-size:15px;line-height:1.72}
+  .about-story .about-lede{font-size:17px!important;line-height:1.7!important}
+  .eyebrow,.project-meta,.timeline-date,.skill-line,.independent-head,.repo-index,.repo-stack,.voice-tags,.case-tags span{font-size:10px}
+  .case-stats-grid span,.impact-grid article p,.loop-flow article small,.about-education>div>small,.open-items div{font-size:12px;line-height:1.55}
+  .voice-rationale>p,.architecture-notes p,.story-bullets li{font-size:13px;line-height:1.65}
+  .topbar nav{font-size:11px}
+  .nav-cta,.button,.text-link{font-size:13px}
+  .card-note,.mini-label,.art-caption,.visual-top,.visual-footer,.funnel-footnote,.dimension-kicker{font-size:9px}
+  .health-metrics li{font-size:10px}
+  .funnel-bar small{font-size:10px}
+  .voice-step small,.voice-note,.resume-prototype-flow>div small,.path-node small{font-size:10px}
+}
 html[data-theme="dark"] .operating-loop{border-color:#343a31}html[data-theme="dark"] .operating-loop-head>p:last-child{color:#b1b7ab}html[data-theme="dark"] .loop-flow article{background:#20251e;border-color:#394134}html[data-theme="dark"] .loop-flow article strong{color:#eef0e8}html[data-theme="dark"] .loop-flow article small{color:#b1b7ab}
 @media(max-width:900px){.operating-loop{grid-template-columns:1fr;gap:25px;padding-top:62px;padding-bottom:62px}.loop-flow{grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr}.loop-flow article{min-height:110px}}
 @media(max-width:600px){.operating-loop{padding-top:55px;padding-bottom:55px}.loop-flow{grid-template-columns:1fr;gap:7px}.loop-flow article{min-height:76px;padding:12px 14px}.loop-flow>i{transform:rotate(90deg);line-height:1}.voice-diagram{padding:58px 7px 39px}.voice-step{flex:0 1 68px;width:68px;height:82px}.voice-step strong{font-size:10px}.voice-step small{font-size:6px}.voice-arrow{font-size:10px}.voice-note{font-size:6px}}
@@ -133,3 +166,4 @@ html[data-theme="dark"] .section-intro,html[data-theme="dark"] .project p,html[d
   .orbit-a{width:280px;height:205px;left:20px;top:70px}
   .orbit-b{width:320px;height:250px;left:5px;top:50px}
 }
+
