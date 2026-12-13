@@ -169,3 +169,15 @@ html[data-theme="dark"] .section-intro,html[data-theme="dark"] .project p,html[d
   .orbit-b{width:320px;height:250px;left:5px;top:50px}
 }
 
+/* Dark-mode surfaces for the lending workflow infographic. */
+.modular-ui{color:#20251e}
+html[data-theme="dark"] .visual-lending .modular-ui{background:#252d24;color:#f0f2ea;border:1px solid #52604a;box-shadow:0 9px 25px rgba(0,0,0,.28)}
+html[data-theme="dark"] .visual-lending .mod-header{color:#edf1e7;border-color:#4a5542}
+html[data-theme="dark"] .visual-lending .mod-row{color:#e1e7da;border-color:#414b3b}
+html[data-theme="dark"] .visual-lending .mod-row i{color:#bdc7b2}
+html[data-theme="dark"] .visual-lending .mod-row b{color:#c7f36b}
+html[data-theme="dark"] .visual-lending .live-pill{color:#def6b0;background:#39482d}
+html[data-theme="dark"] .visual-lending .mod-speed{color:#dfe8cb;border-color:#4a5542}
+html[data-theme="dark"] .visual-lending .mod-speed strong{color:#c7f36b}
+html[data-theme="dark"] .visual-lending .mod-speed span{color:#dfe8cb}
+
