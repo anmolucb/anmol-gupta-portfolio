@@ -52,4 +52,24 @@
     if (manualUntil && now >= manualUntil) applyAutomaticTheme();
     else if (!manualUntil) applyTheme(isEvening(now), 'auto');
   }, 30000);
+
+  const revealTargets = document.querySelectorAll(
+    '.project, .timeline-row, .testimonial-card, .experience-project'
+  );
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+    revealTargets.forEach((element, index) => {
+      element.classList.add('reveal-item');
+      element.style.setProperty('--reveal-order', index % 4);
+      revealObserver.observe(element);
+    });
+  }
 })();
+
