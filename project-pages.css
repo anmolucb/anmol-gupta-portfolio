@@ -122,3 +122,16 @@ html[data-theme="dark"] .experience-case .mini-flow{color:#e0e6d7}
   .case-page .voice-step small,.case-page .voice-note,.case-page .resume-flow article>span,.case-page .resume-flow article small{font-size:9px;line-height:1.5}
 }
 
+
+
+/* Embedded conversational résumé demonstration */
+.demo-video-section{padding-top:40px;padding-bottom:28px}
+.demo-video-heading{max-width:760px}
+.demo-video-heading h2{font-size:clamp(36px,5.2vw,58px);margin:12px 0}
+.demo-video-heading .case-body-wide{margin:0;color:#555b52}
+.demo-video-frame{margin:28px 0 0;padding:clamp(10px,2vw,22px);background:#e9ebe2;border:1px solid #d8ddd2}
+.demo-video-frame video{display:block;width:100%;max-height:78vh;object-fit:contain;background:#141714}
+.demo-video-frame figcaption{margin-top:11px;font:10px/1.5 var(--mono);letter-spacing:.03em;color:#687061;text-align:right}
+html[data-theme="dark"] .demo-video-frame{background:#222720;border-color:#424a3e}
+html[data-theme="dark"] .demo-video-heading .case-body-wide,html[data-theme="dark"] .demo-video-frame figcaption{color:#c1c8bb}
+@media(max-width:600px){.demo-video-section{padding-top:24px}.demo-video-frame{margin-top:20px;padding:9px}.demo-video-frame figcaption{text-align:left;font-size:9px}}
