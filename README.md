@@ -7,6 +7,7 @@ A responsive portfolio covering data engineering, data science, product analytic
 - `index.html` — portfolio, experience and About
 - `voice-agent.html` — phone-first LLM / IVR prototype and rationale
 - `conversational-resume.html` — small language model running in the browser
+- `transportation-optimization.html` — Boston Uber/Lyft demand, fare and route analysis
 
 ## Preview locally
 

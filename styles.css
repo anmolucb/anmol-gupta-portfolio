@@ -230,3 +230,12 @@ html[data-theme="dark"] .peer-feedback>p{color:#eef0e9}
 .peer-feedback>p+p{margin-top:-5px}
 @media(max-width:600px){.manager-feedback blockquote{gap:12px}.testimonial-grid{grid-template-columns:1fr}}
 
+
+
+/* Boston rideshare project card */
+.visual-transport{background:linear-gradient(145deg,#20271f,#2d392a)}
+.transport-card-viz{position:absolute;left:8%;right:8%;top:62px;bottom:52px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.transport-card-stat{display:grid;grid-template-columns:56px 58px 1fr;align-items:center;gap:10px;font:8px var(--mono);letter-spacing:.07em;color:#c5cdbb}
+.transport-card-stat strong{font:600 16px var(--display);color:#f0f2e9;letter-spacing:-.04em}.transport-card-stat i{display:block;height:6px;background:#c7f36b}
+.transport-card-stat:nth-of-type(2) i{background:#93bdf5}.transport-card-route{margin-top:5px;padding:9px 11px;border:1px solid #59684f;background:#252e23;font:8px var(--mono);color:#c5cdbb}.transport-card-route b{color:#c7f36b;padding:0 5px}.transport-card-route strong{float:right;color:#f0f2e9}
+html[data-theme="dark"] .transportation-project .experience-detail-link{color:#c5e986;border-color:#9dc85b}
